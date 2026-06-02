@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Clinic OS - Patient & Practice Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/qrious@4.0.2/dist/qrious.min.js"></script>
+    <style>
+      /* Hide scrollbar for all browsers */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+      }
+      
+      html, body {
+        /* Fix for mobile keyboard: use dvh but allow natural scroll if viewport gets too small */
+        min-height: -webkit-fill-available;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior-y: none;
+        background-color: #f8fafc;
+      }
+      
+      #root {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Keyboard awareness: ensure focused inputs are visible */
+      input:focus, textarea:focus {
+        scroll-margin-bottom: 20vh;
+      }
+
+      /* Native feeling for inputs on mobile */
+      input, textarea, select {
+        font-size: 16px !important; /* Prevents iOS auto-zoom */
+        -webkit-appearance: none;
+      }
+
+      /* Visual tweak for the Daily Offer Maker UI */
+      .daily-pulse {
+        box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.7);
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.4); }
+        70% { box-shadow: 0 0 0 10px rgba(20, 184, 166, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#0d9488', // Teal-600
+              secondary: '#0f766e', // Teal-700
+              dark: '#115e59', // Teal-800
+              accent: '#0ea5e9', // Sky-500
+            },
+            borderRadius: {
+              '4xl': '2rem',
+              '5xl': '2.5rem',
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.31.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-50 text-slate-900 font-sans antialiased no-scrollbar">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

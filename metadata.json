@@ -1,0 +1,9 @@
+{
+  "name": "Clinic OS - AI Patient Manager",
+  "description": "A comprehensive Clinic Management System for Dentists, Physiotherapists, and Dermatologists. Manage patients, treatments, billing, and AI-driven patient marketing.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": []
+}
